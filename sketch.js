@@ -6,6 +6,7 @@ CM1005 Introduction to Programming I
 
 var gameChar_x;
 var gameChar_y;
+var verticalSpeed;
 var gameChar_world_x;
 var floorPos_y;
 
@@ -40,6 +41,7 @@ function startGame()
 {
     gameChar_x = 200;
     gameChar_y = floorPos_y;
+    verticalSpeed = 0;
     gameChar_world_x = gameChar_x;
 
     scrollPos = 0;
@@ -109,6 +111,8 @@ function draw()
     drawClouds();
     pop();
 
+    drawDistantRidge(sceneryOffset);
+
     push();
     translate(sceneryOffset * 0.46, 0);
     drawMountains();
@@ -156,6 +160,7 @@ function draw()
     }
 
     updateMovement();
+    updateGravity();
 
     gameChar_world_x = gameChar_x - scrollPos;
 
@@ -177,7 +182,6 @@ function draw()
         }
     }
 
-    updateGravity();
     checkPlayerDie();
 }
 
@@ -222,23 +226,17 @@ function updateGravity()
         gameChar_y += 8;
         isFalling = true;
     }
-    else if (gameChar_y < floorPos_y)
+    else if (isFalling)
     {
-        gameChar_y += 3;
+        gameChar_y += verticalSpeed;
+        verticalSpeed += 0.95;
 
         if (gameChar_y >= floorPos_y)
         {
             gameChar_y = floorPos_y;
+            verticalSpeed = 0;
             isFalling = false;
         }
-        else
-        {
-            isFalling = true;
-        }
-    }
-    else
-    {
-        isFalling = false;
     }
 }
 
@@ -322,20 +320,42 @@ function drawTrees()
     }
 }
 
-function drawForeground(sceneryOffset)
+function drawDistantRidge(sceneryOffset)
 {
-    var offset = sceneryOffset * 1.24 % 180;
+    var offset = sceneryOffset * 0.31 % 360;
 
     noStroke();
-    fill(87, 129, 113, 130);
+    fill(182, 207, 211);
+    for (var x = offset - 360; x < width; x += 360)
+    {
+        beginShape();
+        vertex(x, floorPos_y);
+        vertex(x, 335);
+        vertex(x + 58, 289);
+        vertex(x + 124, 311);
+        vertex(x + 211, 250);
+        vertex(x + 265, 277);
+        vertex(x + 360, 335);
+        vertex(x + 360, floorPos_y);
+        endShape(CLOSE);
+    }
+}
 
-    // Repeat these low plants so the foreground extends across the level.
-    for (var x = offset - 25; x < width + 30; x += 180)
+function drawForeground(sceneryOffset)
+{
+    var offset = sceneryOffset * 1.45 % 150;
+
+    noStroke();
+    fill(18, 27, 26);
+    for (var x = offset - 45; x < width + 45; x += 150)
     {
         var y = height;
-        triangle(x, y, x - 15, y - 28, x + 6, y);
-        triangle(x + 2, y, x + 10, y - 42, x + 13, y);
-        triangle(x + 10, y, x + 31, y - 22, x + 19, y);
+        triangle(x - 5, y, x - 30, y - 44, x + 7, y);
+        triangle(x, y, x - 7, y - 65, x + 14, y);
+        triangle(x + 5, y, x + 21, y - 55, x + 18, y);
+        triangle(x + 12, y, x + 42, y - 34, x + 28, y);
+        triangle(x + 72, y, x + 59, y - 31, x + 80, y);
+        triangle(x + 75, y, x + 95, y - 39, x + 86, y);
     }
 }
 
@@ -631,6 +651,7 @@ function drawGameCharacter()
 {
     push();
     translate(gameChar_x, gameChar_y);
+    scale(1.22);
     if (isLeft)
     {
         scale(-1, 1);
@@ -673,7 +694,8 @@ function drawGameCharacter()
 
     noStroke();
     fill(39, 35, 47);
-    rect(-8, -70, 17, 24, 8, 8, 1, 1);
+    circle(-10, -71, 12);
+    rect(-8, -70, 17, 19, 8, 8, 3, 3);
     fill(233, 155, 134);
     rect(-3, -67, 13, 16, 3, 6, 7, 6);
     fill(39, 35, 47);
@@ -746,7 +768,7 @@ function keyPressed()
         gameChar_y >= floorPos_y
     )
     {
-        gameChar_y -= 100;
+        verticalSpeed = -13.5;
         isFalling = true;
     }
 
