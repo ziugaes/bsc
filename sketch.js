@@ -102,18 +102,28 @@ function draw()
 {
     background(198, 225, 239);
 
+    // Background layers travel at different fractions of the camera scroll.
     push();
-    translate(scrollPos, 0);
-
-    drawMountains();
+    translate(scrollPos * 0.12, 0);
     drawClouds();
+    pop();
+
+    push();
+    translate(scrollPos * 0.32, 0);
+    drawMountains();
+    pop();
+
+    push();
+    translate(scrollPos * 0.62, 0);
+    drawTrees();
+    pop();
 
     noStroke();
     fill(163, 195, 160);
-    rect(-scrollPos, floorPos_y,
-         width, height - floorPos_y);
+    rect(0, floorPos_y, width, height - floorPos_y);
 
-    drawTrees();
+    push();
+    translate(scrollPos, 0);
 
     for (var i = 0; i < canyons.length; i++)
     {
@@ -128,6 +138,7 @@ function draw()
     drawFlagpole();
     pop();
 
+    drawForeground();
     drawGameCharacter();
     drawHUD();
 
@@ -307,6 +318,23 @@ function drawTrees()
         ellipse(0, -115, 38, 38);
 
         pop();
+    }
+}
+
+function drawForeground()
+{
+    var offset = scrollPos * 1.24 % 180;
+
+    noStroke();
+    fill(87, 129, 113, 130);
+
+    // Repeat these low plants so the foreground extends across the level.
+    for (var x = offset - 25; x < width + 30; x += 180)
+    {
+        var y = height;
+        triangle(x, y, x - 15, y - 28, x + 6, y);
+        triangle(x + 2, y, x + 10, y - 42, x + 13, y);
+        triangle(x + 10, y, x + 31, y - 22, x + 19, y);
     }
 }
 
@@ -601,117 +629,69 @@ function drawEndMessage(message, instruction)
 function drawGameCharacter()
 {
     push();
-
     translate(gameChar_x, gameChar_y);
+    if (isLeft)
+    {
+        scale(-1, 1);
+    }
 
-    drawCharacterBody();
-    drawCharacterHead();
+    var stride = 0;
+    if (isFalling)
+    {
+        stride = 5;
+    }
+    else if (isLeft || isRight)
+    {
+        stride = sin(frameCount * 0.22) * 5;
+    }
 
+    drawCharacterLeg(-5, -stride);
+    drawCharacterLeg(5, stride);
+
+    noStroke();
+    // A compact silhouette with longer legs and a small head.
+    fill(39, 35, 47);
+    quad(-10, -48, 9, -47, 11, -29, -8, -29);
+
+    fill(233, 155, 134);
+    rect(0, -55, 5, 9, 1);
+    push();
+    translate(-8, -44);
+    rotate(isFalling ? 0.65 : stride * 0.065);
+    rect(-3, 0, 5, 17, 2);
+    pop();
+
+    fill(243, 232, 211);
+    rect(7, -37, 9, 11, 2);
+    stroke(243, 232, 211);
+    strokeWeight(1.3);
+    line(-4, -47, 12, -34);
+
+    noStroke();
+    fill(39, 35, 47);
+    rect(-8, -70, 17, 24, 8, 8, 1, 1);
+    fill(233, 155, 134);
+    rect(-3, -67, 13, 16, 3, 6, 7, 6);
+    fill(39, 35, 47);
+    triangle(-7, -67, 8, -70, -4, -59);
+    circle(6, -60, 1.6);
+
+    noFill();
+    stroke(243, 232, 211);
+    strokeWeight(1.2);
+    circle(-3, -54, 4);
     pop();
 }
 
-function drawCharacterBody()
-{
-    var step = 0;
-
-    if ((isLeft || isRight) && !isFalling)
-    {
-        step = sin(frameCount * 0.2) * 5;
-    }
-
-    if (isFalling)
-    {
-        step = 5;
-    }
-
-    // Legs
-    stroke(48, 47, 54);
-    strokeWeight(5);
-    strokeCap(ROUND);
-
-    line(-8, -15, -9 + step, -5);
-    line(8, -15, 9 - step, -5);
-
-    // Shoes
-    noStroke();
-    fill(31, 30, 35);
-
-    rect(-9 + step - 6, -6, 12, 6, 2);
-    rect(9 - step - 6, -6, 12, 6, 2);
-
-    // Arms
-    stroke(62, 60, 68);
-    strokeWeight(6);
-
-    if (isFalling)
-    {
-        line(-13, -35, -22, -43);
-        line(13, -35, 22, -43);
-    }
-    else if (isLeft)
-    {
-        line(-13, -35, -21, -27);
-        line(13, -35, 8, -24);
-    }
-    else if (isRight)
-    {
-        line(-13, -35, -8, -24);
-        line(13, -35, 21, -27);
-    }
-    else
-    {
-        line(-13, -35, -19, -23);
-        line(13, -35, 19, -23);
-    }
-
-    // Fitted charcoal jacket over an ivory shirt
-    noStroke();
-    fill(63, 61, 70);
-    quad(-14, -40, 14, -40, 12, -13, -12, -13);
-    fill(233, 224, 212);
-    triangle(-6, -40, 6, -40, 0, -25);
-
-    fill(88, 85, 96);
-    triangle(-10, -40, -5, -40, 0, -25);
-    triangle(10, -40, 5, -40, 0, -25);
-
-    fill(182, 161, 119);
-    circle(1, -21, 2.5);
-}
-
-function drawCharacterHead()
+function drawCharacterLeg(hip, stride)
 {
     noStroke();
+    fill(66, 105, 111);
+    quad(hip - 5, -31, hip + 5, -31,
+         hip + stride + 7, -5, hip + stride - 6, -5);
 
-    // Blunt black bob with an off-centre part
-    fill(31, 29, 36);
-    rect(-20, -76, 40, 37, 17, 17, 4, 4);
-
-    fill(242, 209, 188);
-    rect(-13, -69, 26, 32, 8, 8, 11, 11);
-
-    fill(31, 29, 36);
-    beginShape();
-    vertex(-19, -57);
-    bezierVertex(-21, -72, -13, -80, 0, -79);
-    bezierVertex(14, -79, 21, -72, 19, -58);
-    bezierVertex(10, -60, 3, -65, 1, -71);
-    bezierVertex(-4, -65, -12, -61, -19, -57);
-    endShape(CLOSE);
-
-    // Small stud earrings
-    fill(202, 176, 123);
-    circle(-13, -46, 3);
-    circle(13, -46, 3);
-
-    // Narrow eyes and a neutral expression
-    stroke(52, 40, 43);
-    strokeWeight(1.7);
-    line(-9, -55, -4, -54);
-    line(4, -54, 9, -55);
-    stroke(135, 81, 84);
-    strokeWeight(1.3);
-    line(-2.5, -44, 2.5, -44);
+    fill(39, 35, 47);
+    rect(hip + stride - 5, -6, 14, 5, 2);
 }
 
 // KEYBOARD CONTROLS
