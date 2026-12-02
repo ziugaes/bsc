@@ -143,8 +143,8 @@ function draw()
     drawFlagpole();
     pop();
 
-    drawForeground(sceneryOffset);
     drawGameCharacter();
+    drawForeground(sceneryOffset);
     drawHUD();
 
     if (lives < 1)
@@ -343,20 +343,34 @@ function drawDistantRidge(sceneryOffset)
 
 function drawForeground(sceneryOffset)
 {
-    var offset = sceneryOffset * 1.45 % 150;
+    var offset = sceneryOffset * 1.45 % 184;
+    var ground = floorPos_y + 10;
 
     noStroke();
-    fill(18, 27, 26);
-    for (var x = offset - 45; x < width + 45; x += 150)
+    for (var x = offset - 48; x < width + 48; x += 184)
     {
-        var y = height;
-        triangle(x - 5, y, x - 30, y - 44, x + 7, y);
-        triangle(x, y, x - 7, y - 65, x + 14, y);
-        triangle(x + 5, y, x + 21, y - 55, x + 18, y);
-        triangle(x + 12, y, x + 42, y - 34, x + 28, y);
-        triangle(x + 72, y, x + 59, y - 31, x + 80, y);
-        triangle(x + 75, y, x + 95, y - 39, x + 86, y);
+        drawGrassTuft(x, ground, 1);
+        drawGrassTuft(x + 103, ground + 3, 0.62);
     }
+}
+
+function drawGrassTuft(x, y, size)
+{
+    push();
+    translate(x, y);
+    scale(size);
+    fill(18, 27, 26);
+
+    beginShape();
+    vertex(-15, 0);
+    bezierVertex(-20, -15, -24, -24, -31, -30);
+    bezierVertex(-15, -27, -8, -17, -5, -9);
+    bezierVertex(-10, -27, -11, -39, -8, -48);
+    bezierVertex(1, -36, 5, -23, 5, -10);
+    bezierVertex(11, -25, 19, -31, 28, -34);
+    bezierVertex(19, -21, 16, -8, 13, 0);
+    endShape(CLOSE);
+    pop();
 }
 
 // COLLECTABLES
@@ -676,7 +690,18 @@ function drawGameCharacter()
     noStroke();
     // A compact silhouette with longer legs and a small head.
     fill(39, 35, 47);
-    quad(-8, -48, 8, -47, 8, -28, -7, -28);
+    beginShape();
+    vertex(-9, -45);
+    bezierVertex(-6, -49, 3, -49, 8, -45);
+    vertex(6, -35);
+    vertex(8, -29);
+    vertex(-7, -29);
+    endShape(CLOSE);
+
+    fill(29, 43, 47);
+    rect(-7, -31, 15, 3);
+    fill(199, 159, 104);
+    rect(3, -31, 2.5, 2.5, 0.5);
 
     fill(233, 155, 134);
     rect(0, -55, 5, 9, 1);
@@ -687,14 +712,16 @@ function drawGameCharacter()
     pop();
 
     fill(243, 232, 211);
-    rect(7, -37, 9, 11, 2);
-    stroke(243, 232, 211);
+    rect(7, -37, 10, 10, 3);
+    fill(153, 109, 74);
+    rect(8, -34, 8, 1, 0.5);
+    stroke(191, 146, 104);
     strokeWeight(1.3);
     line(-4, -47, 12, -34);
 
     noStroke();
     fill(39, 35, 47);
-    circle(-10, -71, 12);
+    ellipse(-10, -72, 12, 11);
     rect(-8, -70, 17, 19, 8, 8, 3, 3);
     fill(233, 155, 134);
     rect(-3, -67, 13, 16, 3, 6, 7, 6);
@@ -716,7 +743,7 @@ function drawCharacterLeg(hip, stride, lift, isFarLeg)
     var footY = -4 - lift;
 
     noFill();
-    stroke(isFarLeg ? "#35535c" : "#547d80");
+    stroke(isFarLeg ? "#283f47" : "#41616a");
     strokeWeight(isFarLeg ? 5 : 6);
     strokeCap(ROUND);
     beginShape();
