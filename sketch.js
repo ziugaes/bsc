@@ -102,19 +102,20 @@ function draw()
 {
     background(198, 225, 239);
 
-    // Background layers travel at different fractions of the camera scroll.
+    // Scenery follows world travel even before the gameplay camera starts scrolling.
+    var sceneryOffset = scrollPos + 200 - gameChar_x;
     push();
-    translate(scrollPos * 0.12, 0);
+    translate(sceneryOffset * 0.2, 0);
     drawClouds();
     pop();
 
     push();
-    translate(scrollPos * 0.32, 0);
+    translate(sceneryOffset * 0.46, 0);
     drawMountains();
     pop();
 
     push();
-    translate(scrollPos * 0.62, 0);
+    translate(sceneryOffset * 0.76, 0);
     drawTrees();
     pop();
 
@@ -138,7 +139,7 @@ function draw()
     drawFlagpole();
     pop();
 
-    drawForeground();
+    drawForeground(sceneryOffset);
     drawGameCharacter();
     drawHUD();
 
@@ -321,9 +322,9 @@ function drawTrees()
     }
 }
 
-function drawForeground()
+function drawForeground(sceneryOffset)
 {
-    var offset = scrollPos * 1.24 % 180;
+    var offset = sceneryOffset * 1.24 % 180;
 
     noStroke();
     fill(87, 129, 113, 130);
@@ -636,22 +637,25 @@ function drawGameCharacter()
     }
 
     var stride = 0;
+    var lift = 0;
     if (isFalling)
     {
-        stride = 5;
+        stride = 7;
+        lift = 5;
     }
     else if (isLeft || isRight)
     {
-        stride = sin(frameCount * 0.22) * 5;
+        stride = sin(frameCount * 0.27) * 10;
+        lift = cos(frameCount * 0.27) * 7;
     }
 
-    drawCharacterLeg(-5, -stride);
-    drawCharacterLeg(5, stride);
+    drawCharacterLeg(-4, -stride, max(0, -lift), true);
+    drawCharacterLeg(4, stride, max(0, lift), false);
 
     noStroke();
     // A compact silhouette with longer legs and a small head.
     fill(39, 35, 47);
-    quad(-10, -48, 9, -47, 11, -29, -8, -29);
+    quad(-8, -48, 8, -47, 8, -28, -7, -28);
 
     fill(233, 155, 134);
     rect(0, -55, 5, 9, 1);
@@ -683,15 +687,27 @@ function drawGameCharacter()
     pop();
 }
 
-function drawCharacterLeg(hip, stride)
+function drawCharacterLeg(hip, stride, lift, isFarLeg)
 {
-    noStroke();
-    fill(66, 105, 111);
-    quad(hip - 5, -31, hip + 5, -31,
-         hip + stride + 7, -5, hip + stride - 6, -5);
+    var kneeX = hip + stride * 0.55 + lift * 0.35;
+    var footX = hip + stride;
+    var footY = -4 - lift;
 
+    noFill();
+    stroke(isFarLeg ? "#35535c" : "#547d80");
+    strokeWeight(isFarLeg ? 5 : 6);
+    strokeCap(ROUND);
+    beginShape();
+    vertex(hip, -31);
+    vertex(kneeX, -18 - lift * 0.6);
+    vertex(footX, footY);
+    endShape();
+
+    noStroke();
     fill(39, 35, 47);
-    rect(hip + stride - 5, -6, 14, 5, 2);
+    rect(footX - 3, footY - 2, 10, 5, 1);
+    fill(isFarLeg ? "#b4b8b2" : "#f3e8d3");
+    rect(footX - 3, footY + 2, 10, 2, 1);
 }
 
 // KEYBOARD CONTROLS
