@@ -625,7 +625,7 @@ function drawCharacterBody()
     }
 
     // Legs
-    stroke(115, 88, 80);
+    stroke(48, 47, 54);
     strokeWeight(5);
     strokeCap(ROUND);
 
@@ -634,13 +634,13 @@ function drawCharacterBody()
 
     // Shoes
     noStroke();
-    fill(248, 238, 222);
+    fill(31, 30, 35);
 
-    ellipse(-9 + step, -2, 13, 7);
-    ellipse(9 - step, -2, 13, 7);
+    rect(-9 + step - 6, -6, 12, 6, 2);
+    rect(9 - step - 6, -6, 12, 6, 2);
 
     // Arms
-    stroke(247, 213, 191);
+    stroke(62, 60, 68);
     strokeWeight(6);
 
     if (isFalling)
@@ -664,108 +664,54 @@ function drawCharacterBody()
         line(13, -35, 19, -23);
     }
 
-    // Pink dress
+    // Fitted charcoal jacket over an ivory shirt
     noStroke();
-    fill(240, 164, 177);
+    fill(63, 61, 70);
+    quad(-14, -40, 14, -40, 12, -13, -12, -13);
+    fill(233, 224, 212);
+    triangle(-6, -40, 6, -40, 0, -25);
 
-    rect(-13, -43, 26, 22, 7);
-    quad(-13, -28, 13, -28, 19, -12, -19, -12);
+    fill(88, 85, 96);
+    triangle(-10, -40, -5, -40, 0, -25);
+    triangle(10, -40, 5, -40, 0, -25);
 
-    // Collar
-    fill(255, 249, 239);
-    ellipse(-5, -41, 11, 7);
-    ellipse(5, -41, 11, 7);
+    fill(182, 161, 119);
+    circle(1, -21, 2.5);
 }
 
 function drawCharacterHead()
 {
     noStroke();
 
-    // Downward tapered pigtails
-    fill(105, 76, 67);
+    // Blunt black bob with an off-centre part
+    fill(31, 29, 36);
+    rect(-20, -76, 40, 37, 17, 17, 4, 4);
 
+    fill(242, 209, 188);
+    rect(-13, -69, 26, 32, 8, 8, 11, 11);
+
+    fill(31, 29, 36);
     beginShape();
-    vertex(-17, -67);
-    bezierVertex(-26, -69, -30, -65, -29, -57);
-    bezierVertex(-29, -49, -26, -41, -22, -34);
-    bezierVertex(-21, -42, -20, -53, -17, -67);
+    vertex(-19, -57);
+    bezierVertex(-21, -72, -13, -80, 0, -79);
+    bezierVertex(14, -79, 21, -72, 19, -58);
+    bezierVertex(10, -60, 3, -65, 1, -71);
+    bezierVertex(-4, -65, -12, -61, -19, -57);
     endShape(CLOSE);
 
-    beginShape();
-    vertex(17, -67);
-    bezierVertex(26, -69, 30, -65, 29, -57);
-    bezierVertex(29, -49, 26, -41, 22, -34);
-    bezierVertex(21, -42, 20, -53, 17, -67);
-    endShape(CLOSE);
+    // Small stud earrings
+    fill(202, 176, 123);
+    circle(-13, -46, 3);
+    circle(13, -46, 3);
 
-    // Hair ties
-    fill(244, 174, 190);
-    ellipse(-20, -66, 7, 7);
-    ellipse(20, -66, 7, 7);
-
-    // Hair
-    fill(105, 76, 67);
-    ellipse(0, -65, 39, 28);
-
-    // Bunny ears
-    drawBunnyEar(-10, -88, -0.16);
-    drawBunnyEar(10, -88, 0.16);
-
-    // Face
-    fill(250, 222, 202);
-    ellipse(0, -55, 36, 37);
-
-    // Hairline
-    fill(105, 76, 67);
-    arc(0, -68, 37, 18, PI, TWO_PI);
-
-    // Headband
-    noFill();
-    stroke(255, 245, 225);
-    strokeWeight(3);
-
-    arc(
-        0, -57, 40, 42,
-        PI + 0.28,
-        TWO_PI - 0.28
-    );
-
-    // Eyes
-    noStroke();
-    fill(62, 48, 46);
-
-    ellipse(-7, -55, 4.5, 5);
-    ellipse(7, -55, 4.5, 5);
-
-    // Blush
-    fill(244, 174, 176, 135);
-
-    ellipse(-12, -49, 9, 5);
-    ellipse(12, -49, 9, 5);
-
-    // Mouth
-    stroke(110, 76, 73);
-    strokeWeight(1.4);
-
-    line(-2.5, -47, 2.5, -47);
-}
-
-function drawBunnyEar(x, y, angle)
-{
-    push();
-
-    translate(x, y);
-    rotate(angle);
-
-    noStroke();
-
-    fill(255, 248, 238);
-    ellipse(0, 0, 14, 27);
-
-    fill(244, 183, 193);
-    ellipse(0, 0, 7, 19);
-
-    pop();
+    // Narrow eyes and a neutral expression
+    stroke(52, 40, 43);
+    strokeWeight(1.7);
+    line(-9, -55, -4, -54);
+    line(4, -54, 9, -55);
+    stroke(135, 81, 84);
+    strokeWeight(1.3);
+    line(-2.5, -44, 2.5, -44);
 }
 
 // KEYBOARD CONTROLS
