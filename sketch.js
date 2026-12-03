@@ -107,19 +107,19 @@ function draw()
     // Scenery follows world travel even before the gameplay camera starts scrolling.
     var sceneryOffset = scrollPos + 200 - gameChar_x;
     push();
-    translate(sceneryOffset * 0.2, 0);
+    translate(sceneryOffset * 0.08, 0);
     drawClouds();
     pop();
 
     drawDistantRidge(sceneryOffset);
 
     push();
-    translate(sceneryOffset * 0.46, 0);
+    translate(sceneryOffset * 0.24, 0);
     drawMountains();
     pop();
 
     push();
-    translate(sceneryOffset * 0.76, 0);
+    translate(sceneryOffset * 0.42, 0);
     drawTrees();
     pop();
 
@@ -322,7 +322,7 @@ function drawTrees()
 
 function drawDistantRidge(sceneryOffset)
 {
-    var offset = sceneryOffset * 0.31 % 360;
+    var offset = sceneryOffset * 0.15 % 360;
 
     noStroke();
     fill(182, 207, 211);
@@ -343,7 +343,7 @@ function drawDistantRidge(sceneryOffset)
 
 function drawForeground(sceneryOffset)
 {
-    var offset = sceneryOffset * 1.45 % 184;
+    var offset = sceneryOffset * 0.9 % 184;
     var ground = floorPos_y + 10;
 
     noStroke();
@@ -721,12 +721,23 @@ function drawGameCharacter()
 
     noStroke();
     fill(39, 35, 47);
-    ellipse(-10, -72, 12, 11);
-    rect(-8, -70, 17, 19, 8, 8, 3, 3);
+    // The bun overlaps the swept-back hair at the crown.
+    ellipse(-6.5, -71.5, 9, 8);
+    beginShape();
+    vertex(-7, -53);
+    bezierVertex(-11, -58, -11, -65, -7, -69);
+    bezierVertex(-2, -73, 7, -71, 9, -65);
+    vertex(4, -55);
+    endShape(CLOSE);
     fill(233, 155, 134);
     rect(-3, -67, 13, 16, 3, 6, 7, 6);
     fill(39, 35, 47);
-    triangle(-7, -67, 8, -70, -4, -59);
+    beginShape();
+    vertex(-8, -58);
+    bezierVertex(-11, -66, -5, -72, 3, -70);
+    bezierVertex(6, -70, 8, -68, 9, -66);
+    bezierVertex(3, -68, -2, -63, -4, -58);
+    endShape(CLOSE);
     circle(6, -60, 1.6);
 
     noFill();
