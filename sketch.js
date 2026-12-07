@@ -725,22 +725,24 @@ function drawGameCharacter()
 
     noStroke();
     fill(39, 35, 47);
-    // A low bun joins the hair at the nape.
-    ellipse(-8.5, -57, 9, 5.5);
+    // Sleek, tucked bob with a blunt edge at the jaw.
     beginShape();
-    vertex(-8, -53);
-    bezierVertex(-11, -58, -11, -65, -7, -69);
-    bezierVertex(-2, -73, 7, -71, 9, -65);
-    vertex(4, -55);
+    vertex(-10, -53);
+    bezierVertex(-10, -59, -12, -66, -7, -70);
+    bezierVertex(-3, -74, 6, -73, 10, -67);
+    vertex(7, -54);
+    vertex(-1, -51);
     endShape(CLOSE);
+
     fill(233, 155, 134);
     rect(-3, -67, 13, 16, 3, 6, 7, 6);
     fill(39, 35, 47);
     beginShape();
-    vertex(-8, -58);
-    bezierVertex(-11, -66, -5, -72, 3, -70);
-    bezierVertex(6, -70, 8, -68, 9, -66);
-    bezierVertex(3, -68, -2, -63, -4, -58);
+    vertex(-9, -55);
+    bezierVertex(-11, -67, -5, -72, 3, -70);
+    bezierVertex(6, -70, 8, -68, 9, -67);
+    bezierVertex(4, -68, 1, -65, -2, -61);
+    vertex(-4, -54);
     endShape(CLOSE);
     circle(6, -60, 1.6);
 
