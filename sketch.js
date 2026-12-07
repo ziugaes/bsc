@@ -711,18 +711,11 @@ function drawGameCharacter()
     rect(-3, 0, 5, 17, 2);
     pop();
 
-    // Short shoulder strap and a slim leather bag tucked under the arm.
+    // Only the strap is visible from this angle.
     noFill();
-    stroke(20, 20, 24);
-    strokeWeight(1.7);
-    bezier(2, -46, 4, -45, 6, -41, 10, -37);
-
-    noStroke();
-    fill(21, 21, 25);
-    rect(6, -38, 11, 7, 2.5);
-    stroke(101, 96, 101);
-    strokeWeight(0.65);
-    line(8, -36, 15, -36);
+    stroke(109, 105, 109);
+    strokeWeight(1);
+    bezier(2, -46, 3, -43, 4, -39, 5, -35);
 
     noStroke();
     fill(39, 35, 47);
