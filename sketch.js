@@ -711,12 +711,22 @@ function drawGameCharacter()
     circle(5, -34, 1.2);
 
     push();
-    translate(-8, -44);
-    rotate(isFalling ? 0.65 : stride * 0.065);
+    translate(-7, -44);
+    rotate(isFalling ? -0.35 : -stride * 0.045);
+
     fill(233, 155, 134);
-    rect(-2, 13, 4, 5, 1.5);
-    fill(49, 85, 179);
-    rect(-3.5, -2, 6, 17, 2);
+    ellipse(0.9, 15.2, 3.8, 5.2);
+
+    fill(44, 77, 164);
+    beginShape();
+    vertex(-3.6, 0);
+    bezierVertex(-3.6, -4, 3.5, -4.2, 3.1, 0.5);
+    bezierVertex(2.6, 5.3, 2.8, 9.2, 3.2, 13.5);
+    vertex(-1.5, 14);
+    bezierVertex(-2.4, 9.3, -3.5, 5.1, -3.6, 0);
+    endShape(CLOSE);
+    fill(33, 57, 125);
+    quad(-1.9, 12, 3.1, 11.7, 3.2, 13.5, -1.5, 14);
     pop();
 
     // Only the strap is visible from this angle.
