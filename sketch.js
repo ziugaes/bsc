@@ -711,13 +711,18 @@ function drawGameCharacter()
     rect(-3, 0, 5, 17, 2);
     pop();
 
-    fill(243, 232, 211);
-    rect(7, -37, 10, 10, 3);
-    fill(153, 109, 74);
-    rect(8, -34, 8, 1, 0.5);
-    stroke(191, 146, 104);
-    strokeWeight(1.3);
-    line(-4, -47, 12, -34);
+    // Short shoulder strap and a slim leather bag tucked under the arm.
+    noFill();
+    stroke(20, 20, 24);
+    strokeWeight(1.7);
+    bezier(2, -46, 4, -45, 6, -41, 10, -37);
+
+    noStroke();
+    fill(21, 21, 25);
+    rect(6, -38, 11, 7, 2.5);
+    stroke(101, 96, 101);
+    strokeWeight(0.65);
+    line(8, -36, 15, -36);
 
     noStroke();
     fill(39, 35, 47);
