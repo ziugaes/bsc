@@ -689,57 +689,64 @@ function drawGameCharacter()
     drawCharacterLeg(4, stride, max(0, lift), false);
 
     noStroke();
-    // A cropped cardigan over a white tank.
-    fill("#d58d78");
-    rect(0, -59, 5, 12, 2);
-    fill("#345ac5");
+    fill("#3f4551");
+    quad(-8, -35, 8, -35, 10, -24, -10, -24);
+    // Boxy cobalt cardigan with a small V neckline.
+    fill(233, 155, 134);
+    rect(0, -55, 5, 10, 1);
+    fill(44, 77, 164);
     beginShape();
-    vertex(-11, -47);
-    bezierVertex(-10, -52, -5, -54, -1, -52);
-    vertex(4, -44);
-    vertex(7, -52);
-    bezierVertex(10, -52, 13, -48, 12, -44);
-    vertex(9, -35);
-    vertex(-9, -35);
+    vertex(-10, -45);
+    bezierVertex(-7, -49, -2, -49, 1, -47);
+    vertex(4, -42);
+    vertex(7, -47);
+    vertex(9, -44);
+    vertex(10, -30);
+    vertex(-10, -30);
     endShape(CLOSE);
-    fill("#f8f1e7");
-    triangle(0, -50, 7, -50, 4, -43);
-    fill("#27469c");
-    quad(-9, -36, 9, -36, 8, -33, -8, -33);
-    fill("#eee9dc");
-    circle(4, -40, 1.4);
+    fill(33, 57, 125);
+    rect(4, -41, 1.5, 10);
+    fill(195, 205, 230);
+    circle(5, -38, 1.2);
+    circle(5, -34, 1.2);
 
     push();
-    translate(-8, -48);
+    translate(-8, -44);
     rotate(isFalling ? 0.65 : stride * 0.065);
-    fill("#d58d78");
-    rect(-2, 12, 4, 5, 2);
-    fill("#4d71d6");
-    rect(-3.5, -2, 7, 16, 3);
+    fill(233, 155, 134);
+    rect(-2, 13, 4, 5, 1.5);
+    fill(49, 85, 179);
+    rect(-3.5, -2, 6, 17, 2);
     pop();
 
-    // Small profile with a low knot built into the hair silhouette.
-    fill("#26242c");
-    ellipse(-8, -60, 7, 7);
-    fill("#e6a18a");
+    // Only the strap is visible from this angle.
+    noFill();
+    stroke(37, 58, 115);
+    strokeWeight(1);
+    bezier(2, -46, 3, -43, 4, -39, 5, -35);
+
+    noStroke();
+    fill(39, 35, 47);
+    // Sleek, tucked bob with a blunt edge at the jaw.
     beginShape();
-    vertex(-5, -64);
-    bezierVertex(-5, -72, 8, -74, 9, -65);
-    vertex(11, -62);
-    vertex(9, -61);
-    bezierVertex(9, -56, 5, -55, 1, -57);
-    bezierVertex(-3, -58, -5, -61, -5, -64);
+    vertex(-10, -53);
+    bezierVertex(-10, -59, -12, -66, -7, -70);
+    bezierVertex(-3, -74, 6, -73, 10, -67);
+    vertex(7, -54);
+    vertex(-1, -51);
     endShape(CLOSE);
 
-    fill("#26242c");
+    fill(233, 155, 134);
+    rect(-3, -67, 13, 16, 3, 6, 7, 6);
+    fill(39, 35, 47);
     beginShape();
-    vertex(-8, -62);
-    bezierVertex(-11, -67, -8, -74, -2, -75);
-    bezierVertex(2, -76, 7, -74, 9, -70);
-    bezierVertex(5, -71, 3, -69, 0, -66);
-    bezierVertex(-2, -64, -4, -61, -8, -62);
+    vertex(-9, -55);
+    bezierVertex(-11, -67, -5, -72, 3, -70);
+    bezierVertex(6, -70, 8, -68, 9, -67);
+    bezierVertex(4, -68, 1, -65, -2, -61);
+    vertex(-4, -54);
     endShape(CLOSE);
-    rect(6, -65, 2, 1, 0.5);
+    circle(6, -60, 1.6);
 
     pop();
 }
@@ -762,10 +769,6 @@ function drawCharacterLeg(hip, stride, lift, isFarLeg)
     endShape();
 
     noStroke();
-    fill(isFarLeg ? "#2c3039" : "#3f4551");
-    quad(hip - 4.6, -36, hip + 4.6, -36,
-         kneeX + 4.4, kneeY - 5, kneeX - 4.4, kneeY - 5);
-
     fill(isFarLeg ? "#c3c1ba" : "#f8f1e7");
     rect(footX - 2.4, footY - 4, 4.8, 5, 0.8);
     fill(isFarLeg ? "#343742" : "#292c35");
