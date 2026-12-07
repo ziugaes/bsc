@@ -693,15 +693,10 @@ function drawGameCharacter()
     beginShape();
     vertex(-9, -45);
     bezierVertex(-6, -49, 3, -49, 8, -45);
-    vertex(6, -35);
-    vertex(8, -29);
-    vertex(-7, -29);
+    vertex(6, -31);
+    vertex(7, -28);
+    vertex(-8, -28);
     endShape(CLOSE);
-
-    fill(29, 43, 47);
-    rect(-7, -31, 15, 3);
-    fill(199, 159, 104);
-    rect(3, -31, 2.5, 2.5, 0.5);
 
     fill(233, 155, 134);
     rect(0, -55, 5, 9, 1);
@@ -713,7 +708,7 @@ function drawGameCharacter()
 
     // Only the strap is visible from this angle.
     noFill();
-    stroke(109, 105, 109);
+    stroke(79, 77, 85);
     strokeWeight(1);
     bezier(2, -46, 3, -43, 4, -39, 5, -35);
 
@@ -738,10 +733,6 @@ function drawGameCharacter()
     endShape(CLOSE);
     circle(6, -60, 1.6);
 
-    noFill();
-    stroke(243, 232, 211);
-    strokeWeight(1.2);
-    circle(-3, -54, 4);
     pop();
 }
 
@@ -752,7 +743,7 @@ function drawCharacterLeg(hip, stride, lift, isFarLeg)
     var footY = -4 - lift;
 
     noFill();
-    stroke(isFarLeg ? "#283f47" : "#41616a");
+    stroke(isFarLeg ? "#34363b" : "#52545a");
     strokeWeight(isFarLeg ? 5 : 6);
     strokeCap(ROUND);
     beginShape();
@@ -764,7 +755,7 @@ function drawCharacterLeg(hip, stride, lift, isFarLeg)
     noStroke();
     fill(39, 35, 47);
     rect(footX - 3, footY - 2, 10, 5, 1);
-    fill(isFarLeg ? "#b4b8b2" : "#f3e8d3");
+    fill(isFarLeg ? "#55555a" : "#77767a");
     rect(footX - 3, footY + 2, 10, 2, 1);
 }
 
