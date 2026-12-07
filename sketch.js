@@ -689,105 +689,89 @@ function drawGameCharacter()
     drawCharacterLeg(4, stride, max(0, lift), false);
 
     noStroke();
-    // Boxy cobalt cardigan with a small V neckline.
-    fill(233, 155, 134);
-    rect(0, -55, 5, 10, 1);
-    fill(44, 77, 164);
+    // A cropped cardigan over a white tank.
+    fill("#d58d78");
+    rect(0, -59, 5, 12, 2);
+    fill("#345ac5");
     beginShape();
-    vertex(-10, -45);
-    bezierVertex(-7, -49, -2, -49, 1, -47);
-    vertex(4, -42);
-    vertex(7, -47);
-    vertex(9, -44);
-    vertex(10, -30);
-    vertex(-10, -30);
+    vertex(-11, -47);
+    bezierVertex(-10, -52, -5, -54, -1, -52);
+    vertex(4, -44);
+    vertex(7, -52);
+    bezierVertex(10, -52, 13, -48, 12, -44);
+    vertex(9, -35);
+    vertex(-9, -35);
     endShape(CLOSE);
-    fill(33, 57, 125);
-    rect(4, -41, 1.5, 10);
-    fill(195, 205, 230);
-    circle(5, -38, 1.2);
-    circle(5, -34, 1.2);
+    fill("#f8f1e7");
+    triangle(0, -50, 7, -50, 4, -43);
+    fill("#27469c");
+    quad(-9, -36, 9, -36, 8, -33, -8, -33);
+    fill("#eee9dc");
+    circle(4, -40, 1.4);
 
     push();
-    translate(-8, -44);
+    translate(-8, -48);
     rotate(isFalling ? 0.65 : stride * 0.065);
-    fill(233, 155, 134);
-    rect(-2, 13, 4, 5, 1.5);
-    fill(49, 85, 179);
-    rect(-3.5, -2, 6, 17, 2);
+    fill("#d58d78");
+    rect(-2, 12, 4, 5, 2);
+    fill("#4d71d6");
+    rect(-3.5, -2, 7, 16, 3);
     pop();
 
-    // Only the strap is visible from this angle.
-    noFill();
-    stroke(37, 58, 115);
-    strokeWeight(1);
-    bezier(2, -46, 3, -43, 4, -39, 5, -35);
-
-    noStroke();
-    fill(39, 35, 47);
-    // A side-parted bob with uneven, flicked ends.
+    // Small profile with a low knot built into the hair silhouette.
+    fill("#26242c");
+    ellipse(-8, -60, 7, 7);
+    fill("#e6a18a");
     beginShape();
-    vertex(-12, -49);
-    bezierVertex(-9, -53, -12, -60, -11, -65);
-    bezierVertex(-10, -73, 0, -76, 7, -71);
-    bezierVertex(12, -69, 11, -57, 9, -53);
-    bezierVertex(5, -51, -3, -51, -6, -48);
-    vertex(-5, -51);
-    bezierVertex(-7, -49, -10, -48, -12, -49);
+    vertex(-5, -64);
+    bezierVertex(-5, -72, 8, -74, 9, -65);
+    vertex(11, -62);
+    vertex(9, -61);
+    bezierVertex(9, -56, 5, -55, 1, -57);
+    bezierVertex(-3, -58, -5, -61, -5, -64);
     endShape(CLOSE);
 
-    fill(233, 155, 134);
-    rect(-3, -67, 13, 16, 3, 6, 7, 6);
-
-    fill(39, 35, 47);
+    fill("#26242c");
     beginShape();
-    vertex(-11, -62);
-    bezierVertex(-10, -71, -2, -75, 5, -70);
-    bezierVertex(8, -71, 11, -68, 11, -64);
-    bezierVertex(9, -65, 7, -67, 5, -68);
-    bezierVertex(1, -65, -4, -63, -5, -58);
-    bezierVertex(-5, -54, -7, -52, -9, -51);
-    bezierVertex(-7, -55, -11, -55, -11, -62);
+    vertex(-8, -62);
+    bezierVertex(-11, -67, -8, -74, -2, -75);
+    bezierVertex(2, -76, 7, -74, 9, -70);
+    bezierVertex(5, -71, 3, -69, 0, -66);
+    bezierVertex(-2, -64, -4, -61, -8, -62);
     endShape(CLOSE);
-
-    noFill();
-    stroke(72, 61, 76);
-    strokeWeight(1);
-    bezier(-8, -62, -8, -67, -4, -70, 2, -70);
-    noStroke();
-    fill(39, 35, 47);
-    circle(6, -60, 1.6);
+    rect(6, -65, 2, 1, 0.5);
 
     pop();
 }
 
 function drawCharacterLeg(hip, stride, lift, isFarLeg)
 {
-    var kneeX = hip + stride * 0.55 + lift * 0.35;
+    var kneeX = hip + stride * 0.58 + lift * 0.35;
     var footX = hip + stride;
     var footY = -4 - lift;
+    var kneeY = -19 - lift * 0.6;
 
-    var kneeY = -18 - lift * 0.6;
     noFill();
-    stroke(isFarLeg ? "#bc7869" : "#e99b86");
-    strokeWeight(4);
+    stroke(isFarLeg ? "#b67c6e" : "#e6a18a");
+    strokeWeight(4.6);
     strokeCap(ROUND);
     beginShape();
-    vertex(hip, -30);
+    vertex(hip, -31);
     vertex(kneeX, kneeY);
     vertex(footX, footY);
     endShape();
 
     noStroke();
-    fill(isFarLeg ? "#30323a" : "#444650");
-    quad(hip - 4, -33, hip + 4, -33,
-         kneeX + 4, kneeY - 3, kneeX - 4, kneeY - 3);
+    fill(isFarLeg ? "#2c3039" : "#3f4551");
+    quad(hip - 4.6, -36, hip + 4.6, -36,
+         kneeX + 4.4, kneeY - 5, kneeX - 4.4, kneeY - 5);
 
-    noStroke();
-    fill(39, 35, 47);
-    rect(footX - 3, footY - 2, 10, 5, 1);
-    fill(isFarLeg ? "#55555a" : "#77767a");
-    rect(footX - 3, footY + 2, 10, 2, 1);
+    fill(isFarLeg ? "#c3c1ba" : "#f8f1e7");
+    rect(footX - 2.4, footY - 4, 4.8, 5, 0.8);
+    fill(isFarLeg ? "#343742" : "#292c35");
+    rect(footX - 3, footY - 1, 10, 4, 1.7);
+    fill(isFarLeg ? "#a6a7a7" : "#f8f1e7");
+    rect(footX - 3, footY + 2, 10, 2, 0.8);
 }
 
 // KEYBOARD CONTROLS
