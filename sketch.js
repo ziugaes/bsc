@@ -692,11 +692,10 @@ function drawGameCharacter()
     // A compact silhouette with longer legs and a small head.
     fill(39, 35, 47);
     beginShape();
-    vertex(-9, -45);
-    bezierVertex(-6, -49, 3, -49, 8, -45);
-    vertex(6, -31);
-    vertex(7, -28);
-    vertex(-8, -28);
+    vertex(-10, -45);
+    bezierVertex(-7, -49, 3, -48, 8, -45);
+    vertex(9, -32);
+    vertex(-9, -32);
     endShape(CLOSE);
 
     fill(233, 155, 134);
@@ -704,7 +703,9 @@ function drawGameCharacter()
     push();
     translate(-8, -44);
     rotate(isFalling ? 0.65 : stride * 0.065);
-    rect(-3, 0, 5, 17, 2);
+    rect(-2.5, 3, 4, 14, 2);
+    fill(39, 35, 47);
+    rect(-4, -2, 7, 8, 1.5);
     pop();
 
     // Only the strap is visible from this angle.
@@ -716,7 +717,7 @@ function drawGameCharacter()
     noStroke();
     fill(39, 35, 47);
     // A low bun joins the hair at the nape.
-    ellipse(-9, -57, 10, 9);
+    ellipse(-8.5, -57, 9, 5.5);
     beginShape();
     vertex(-8, -53);
     bezierVertex(-11, -58, -11, -65, -7, -69);
@@ -743,15 +744,17 @@ function drawCharacterLeg(hip, stride, lift, isFarLeg)
     var footX = hip + stride;
     var footY = -4 - lift;
 
-    noFill();
-    stroke(isFarLeg ? "#34363b" : "#52545a");
-    strokeWeight(isFarLeg ? 5 : 6);
-    strokeCap(ROUND);
+    var kneeY = -18 - lift * 0.6;
+    noStroke();
+    fill(isFarLeg ? "#34363b" : "#52545a");
     beginShape();
-    vertex(hip, -31);
-    vertex(kneeX, -18 - lift * 0.6);
-    vertex(footX, footY);
-    endShape();
+    vertex(hip - 3.5, -34);
+    vertex(hip + 3.5, -34);
+    vertex(kneeX + 3, kneeY);
+    vertex(footX + 5, footY + 1);
+    vertex(footX - 5, footY + 1);
+    vertex(kneeX - 3, kneeY);
+    endShape(CLOSE);
 
     noStroke();
     fill(39, 35, 47);
