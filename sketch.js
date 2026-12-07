@@ -725,25 +725,37 @@ function drawGameCharacter()
 
     noStroke();
     fill(39, 35, 47);
-    // Sleek, tucked bob with a blunt edge at the jaw.
+    // A side-parted bob with uneven, flicked ends.
     beginShape();
-    vertex(-10, -53);
-    bezierVertex(-10, -59, -12, -66, -7, -70);
-    bezierVertex(-3, -74, 6, -73, 10, -67);
-    vertex(7, -54);
-    vertex(-1, -51);
+    vertex(-12, -49);
+    bezierVertex(-9, -53, -12, -60, -11, -65);
+    bezierVertex(-10, -73, 0, -76, 7, -71);
+    bezierVertex(12, -69, 11, -57, 9, -53);
+    bezierVertex(5, -51, -3, -51, -6, -48);
+    vertex(-5, -51);
+    bezierVertex(-7, -49, -10, -48, -12, -49);
     endShape(CLOSE);
 
     fill(233, 155, 134);
     rect(-3, -67, 13, 16, 3, 6, 7, 6);
+
     fill(39, 35, 47);
     beginShape();
-    vertex(-9, -55);
-    bezierVertex(-11, -67, -5, -72, 3, -70);
-    bezierVertex(6, -70, 8, -68, 9, -67);
-    bezierVertex(4, -68, 1, -65, -2, -61);
-    vertex(-4, -54);
+    vertex(-11, -62);
+    bezierVertex(-10, -71, -2, -75, 5, -70);
+    bezierVertex(8, -71, 11, -68, 11, -64);
+    bezierVertex(9, -65, 7, -67, 5, -68);
+    bezierVertex(1, -65, -4, -63, -5, -58);
+    bezierVertex(-5, -54, -7, -52, -9, -51);
+    bezierVertex(-7, -55, -11, -55, -11, -62);
     endShape(CLOSE);
+
+    noFill();
+    stroke(72, 61, 76);
+    strokeWeight(1);
+    bezier(-8, -62, -8, -67, -4, -70, 2, -70);
+    noStroke();
+    fill(39, 35, 47);
     circle(6, -60, 1.6);
 
     pop();
