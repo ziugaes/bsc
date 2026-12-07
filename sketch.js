@@ -7,6 +7,7 @@ CM1005 Introduction to Programming I
 var gameChar_x;
 var gameChar_y;
 var verticalSpeed;
+var walkSpeed = 3.5;
 var gameChar_world_x;
 var floorPos_y;
 
@@ -107,19 +108,19 @@ function draw()
     // Scenery follows world travel even before the gameplay camera starts scrolling.
     var sceneryOffset = scrollPos + 200 - gameChar_x;
     push();
-    translate(sceneryOffset * 0.08, 0);
+    translate(sceneryOffset * 0.05, 0);
     drawClouds();
     pop();
 
     drawDistantRidge(sceneryOffset);
 
     push();
-    translate(sceneryOffset * 0.24, 0);
+    translate(sceneryOffset * 0.18, 0);
     drawMountains();
     pop();
 
     push();
-    translate(sceneryOffset * 0.42, 0);
+    translate(sceneryOffset * 0.32, 0);
     drawTrees();
     pop();
 
@@ -198,11 +199,11 @@ function updateMovement()
     {
         if (gameChar_x > width * 0.4 || scrollPos >= 0)
         {
-            gameChar_x -= 5;
+            gameChar_x -= walkSpeed;
         }
         else
         {
-            scrollPos += 5;
+            scrollPos += walkSpeed;
         }
     }
 
@@ -210,11 +211,11 @@ function updateMovement()
     {
         if (gameChar_x < width * 0.6)
         {
-            gameChar_x += 5;
+            gameChar_x += walkSpeed;
         }
         else
         {
-            scrollPos -= 5;
+            scrollPos -= walkSpeed;
         }
     }
 }
@@ -229,7 +230,7 @@ function updateGravity()
     else if (isFalling)
     {
         gameChar_y += verticalSpeed;
-        verticalSpeed += 0.95;
+        verticalSpeed += 0.8;
 
         if (gameChar_y >= floorPos_y)
         {
@@ -322,7 +323,7 @@ function drawTrees()
 
 function drawDistantRidge(sceneryOffset)
 {
-    var offset = sceneryOffset * 0.15 % 360;
+    var offset = sceneryOffset * 0.1 % 360;
 
     noStroke();
     fill(182, 207, 211);
@@ -343,7 +344,7 @@ function drawDistantRidge(sceneryOffset)
 
 function drawForeground(sceneryOffset)
 {
-    var offset = sceneryOffset * 0.9 % 184;
+    var offset = sceneryOffset * 0.66 % 184;
     var ground = floorPos_y + 10;
 
     noStroke();
@@ -680,8 +681,8 @@ function drawGameCharacter()
     }
     else if (isLeft || isRight)
     {
-        stride = sin(frameCount * 0.27) * 10;
-        lift = cos(frameCount * 0.27) * 7;
+        stride = sin(frameCount * 0.19) * 8;
+        lift = cos(frameCount * 0.19) * 5;
     }
 
     drawCharacterLeg(-4, -stride, max(0, -lift), true);
@@ -714,10 +715,10 @@ function drawGameCharacter()
 
     noStroke();
     fill(39, 35, 47);
-    // The bun overlaps the swept-back hair at the crown.
-    ellipse(-6.5, -71.5, 9, 8);
+    // A low bun joins the hair at the nape.
+    ellipse(-9, -57, 10, 9);
     beginShape();
-    vertex(-7, -53);
+    vertex(-8, -53);
     bezierVertex(-11, -58, -11, -65, -7, -69);
     bezierVertex(-2, -73, 7, -71, 9, -65);
     vertex(4, -55);
