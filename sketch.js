@@ -689,28 +689,37 @@ function drawGameCharacter()
     drawCharacterLeg(4, stride, max(0, lift), false);
 
     noStroke();
-    // A compact silhouette with longer legs and a small head.
-    fill(39, 35, 47);
+    // Boxy cobalt cardigan with a small V neckline.
+    fill(233, 155, 134);
+    rect(0, -55, 5, 10, 1);
+    fill(44, 77, 164);
     beginShape();
     vertex(-10, -45);
-    bezierVertex(-7, -49, 3, -48, 8, -45);
-    vertex(9, -32);
-    vertex(-9, -32);
+    bezierVertex(-7, -49, -2, -49, 1, -47);
+    vertex(4, -42);
+    vertex(7, -47);
+    vertex(9, -44);
+    vertex(10, -30);
+    vertex(-10, -30);
     endShape(CLOSE);
+    fill(33, 57, 125);
+    rect(4, -41, 1.5, 10);
+    fill(195, 205, 230);
+    circle(5, -38, 1.2);
+    circle(5, -34, 1.2);
 
-    fill(233, 155, 134);
-    rect(0, -55, 5, 9, 1);
     push();
     translate(-8, -44);
     rotate(isFalling ? 0.65 : stride * 0.065);
-    rect(-2.5, 3, 4, 14, 2);
-    fill(39, 35, 47);
-    rect(-4, -2, 7, 8, 1.5);
+    fill(233, 155, 134);
+    rect(-2, 13, 4, 5, 1.5);
+    fill(49, 85, 179);
+    rect(-3.5, -2, 6, 17, 2);
     pop();
 
     // Only the strap is visible from this angle.
     noFill();
-    stroke(79, 77, 85);
+    stroke(37, 58, 115);
     strokeWeight(1);
     bezier(2, -46, 3, -43, 4, -39, 5, -35);
 
@@ -745,16 +754,20 @@ function drawCharacterLeg(hip, stride, lift, isFarLeg)
     var footY = -4 - lift;
 
     var kneeY = -18 - lift * 0.6;
-    noStroke();
-    fill(isFarLeg ? "#34363b" : "#52545a");
+    noFill();
+    stroke(isFarLeg ? "#bc7869" : "#e99b86");
+    strokeWeight(4);
+    strokeCap(ROUND);
     beginShape();
-    vertex(hip - 3.5, -34);
-    vertex(hip + 3.5, -34);
-    vertex(kneeX + 3, kneeY);
-    vertex(footX + 5, footY + 1);
-    vertex(footX - 5, footY + 1);
-    vertex(kneeX - 3, kneeY);
-    endShape(CLOSE);
+    vertex(hip, -30);
+    vertex(kneeX, kneeY);
+    vertex(footX, footY);
+    endShape();
+
+    noStroke();
+    fill(isFarLeg ? "#30323a" : "#444650");
+    quad(hip - 4, -33, hip + 4, -33,
+         kneeX + 4, kneeY - 3, kneeX - 4, kneeY - 3);
 
     noStroke();
     fill(39, 35, 47);
