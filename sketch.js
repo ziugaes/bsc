@@ -32,7 +32,7 @@ var lives;
 function setup()
 {
     createCanvas(1024, 576);
-    floorPos_y = height * 3 / 4;
+    floorPos_y = height * 3 / 4 + 35;
     lives = 3;
 
     startGame();
