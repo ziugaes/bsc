@@ -690,7 +690,13 @@ function drawGameCharacter()
 
     noStroke();
     fill("#3f4551");
-    quad(-8, -35, 8, -35, 10, -24, -10, -24);
+    beginShape();
+    vertex(-7, -34);
+    vertex(7, -34);
+    bezierVertex(7.4, -30, 9, -26, 10.6, -23.7);
+    bezierVertex(5.2, -22.6, -4.8, -22.6, -10, -24.2);
+    bezierVertex(-8.6, -27.2, -8, -30.6, -7, -34);
+    endShape(CLOSE);
     // Boxy cobalt cardigan with a small V neckline.
     fill(233, 155, 134);
     rect(0, -55, 5, 10, 1);
