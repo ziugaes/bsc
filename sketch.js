@@ -685,8 +685,8 @@ function drawGameCharacter()
         lift = cos(frameCount * 0.19) * 5;
     }
 
-    drawCharacterLeg(-4, -stride, max(0, -lift), true);
-    drawCharacterLeg(4, stride, max(0, lift), false);
+    drawCharacterLeg(-4, -stride - 1.8, max(0, -lift), true);
+    drawCharacterLeg(4, stride + 1.2, max(0, lift), false);
 
     noStroke();
     fill("#3f4551");
@@ -710,25 +710,23 @@ function drawGameCharacter()
     circle(5, -38, 1.2);
     circle(5, -34, 1.2);
 
-    // Keep the shoulder anchored while the wrist follows the step.
-    var elbowX = -7 - stride * 0.16;
-    var wristX = elbowX + 2.4 - stride * 0.24;
-    var wristY = -27;
-    if (isFalling)
-    {
-        wristX = -1;
-        wristY = -31;
-    }
+    // Sleeve and hand share the same wrist position.
+    var elbowX = -9 - stride * 0.14;
+    var wristX = elbowX + 1.5 - stride * 0.27;
+    var wristY = isFalling ? -29 : -24;
 
     fill(233, 155, 134);
-    ellipse(wristX + 0.5, wristY + 1, 3.5, 4.6);
-    noFill();
-    strokeCap(ROUND);
-    stroke(38, 67, 145);
-    strokeWeight(5);
-    bezier(-6, -44, -8, -40, elbowX - 1, -35, elbowX, -34);
-    strokeWeight(4.2);
-    bezier(elbowX, -34, elbowX + 0.6, -31, wristX - 0.6, wristY - 2, wristX, wristY);
+    ellipse(wristX + 0.4, wristY + 1.5, 3.2, 4.5);
+    fill(38, 67, 145);
+    beginShape();
+    vertex(-10, -43);
+    bezierVertex(-10, -46, -6, -47, -5, -43);
+    bezierVertex(-5, -39, elbowX + 2, -36, elbowX + 2, -34);
+    bezierVertex(elbowX + 2, -31, wristX + 2, wristY - 3, wristX + 1.8, wristY);
+    vertex(wristX - 1.5, wristY + 0.4);
+    bezierVertex(wristX - 2, wristY - 3, elbowX - 2, -31, elbowX - 2, -34);
+    bezierVertex(elbowX - 2, -37, -10, -40, -10, -43);
+    endShape(CLOSE);
 
     // Only the strap is visible from this angle.
     noFill();
@@ -764,28 +762,33 @@ function drawGameCharacter()
 
 function drawCharacterLeg(hip, stride, lift, isFarLeg)
 {
-    var kneeX = hip + stride * 0.58 + lift * 0.35;
-    var footX = hip + stride;
-    var footY = -4 - lift;
-    var kneeY = -19 - lift * 0.6;
-
-    noFill();
-    stroke(isFarLeg ? "#b67c6e" : "#e6a18a");
-    strokeWeight(4.6);
-    strokeCap(ROUND);
-    beginShape();
-    vertex(hip, -31);
-    vertex(kneeX, kneeY);
-    vertex(footX, footY);
-    endShape();
+    var kneeX = hip + stride * 0.55 + 1.4 + lift * 0.38;
+    var ankleX = hip + stride;
+    var ankleY = -5 - lift;
+    var kneeY = -16 - lift * 0.48;
 
     noStroke();
-    fill(isFarLeg ? "#c3c1ba" : "#f8f1e7");
-    rect(footX - 2.4, footY - 4, 4.8, 5, 0.8);
-    fill(isFarLeg ? "#343742" : "#292c35");
-    rect(footX - 3, footY - 1, 10, 4, 1.7);
-    fill(isFarLeg ? "#a6a7a7" : "#f8f1e7");
-    rect(footX - 3, footY + 2, 10, 2, 0.8);
+    fill(isFarLeg ? "#c78878" : "#e6a18a");
+    beginShape();
+    vertex(hip - 2.9, -29);
+    bezierVertex(hip - 2.7, -24, kneeX - 2.6, kneeY - 3, kneeX - 2.1, kneeY);
+    bezierVertex(kneeX - 2.5, kneeY + 3, ankleX - 1.2, ankleY - 3, ankleX - 1.5, ankleY);
+    vertex(ankleX + 1.6, ankleY);
+    bezierVertex(ankleX + 1.5, ankleY - 3, kneeX + 2.5, kneeY + 3, kneeX + 2.1, kneeY);
+    bezierVertex(kneeX + 2.4, kneeY - 4, hip + 2.8, -25, hip + 2.9, -29);
+    endShape(CLOSE);
+
+    fill(isFarLeg ? "#d6d1c8" : "#f8f1e7");
+    rect(ankleX - 1.9, ankleY - 2, 3.8, 4);
+    fill(isFarLeg ? "#3d404b" : "#292c35");
+    beginShape();
+    vertex(ankleX - 2.3, ankleY + 4);
+    vertex(ankleX - 2.1, ankleY + 0.6);
+    vertex(ankleX + 2, ankleY + 0.6);
+    bezierVertex(ankleX + 3.2, ankleY + 2, ankleX + 6.8, ankleY + 1.5, ankleX + 7.2, ankleY + 4);
+    endShape(CLOSE);
+    fill(isFarLeg ? "#b0ada9" : "#f8f1e7");
+    rect(ankleX - 2.3, ankleY + 4, 9.5, 1, 0.5);
 }
 
 // KEYBOARD CONTROLS
